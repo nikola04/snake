@@ -41,12 +41,16 @@ bool Snake::contains(Position position) const {
 }
 
 void Snake::move(bool grow) {
-    Position new_head = {next_head()};
+    Position new_head{next_head()};
 
     m_body.push_back(new_head);
 
     if (!grow)
         m_body.pop_front();
+}
+
+Direction Snake::direction() {
+    return m_direction;
 }
 
 void Snake::set_direction(const Direction direction) {

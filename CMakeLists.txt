@@ -10,7 +10,8 @@ add_executable(snake src/main.cpp
                     src/Game.cpp
                     src/Renderer.cpp
                     src/Snake.cpp
-                    src/Terminal.cpp)
+                    src/Terminal.cpp
+                    src/Input.cpp)
 
 target_include_directories(snake PRIVATE include)
 

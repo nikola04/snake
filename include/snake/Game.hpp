@@ -3,6 +3,7 @@
 #include "Board.hpp"
 #include "Renderer.hpp"
 #include "Snake.hpp"
+#include "snake/Input.hpp"
 #include "snake/Terminal.hpp"
 
 namespace snake {
@@ -21,6 +22,7 @@ private:
     Board m_board;
     Terminal m_terminal;
     Renderer m_renderer;
+    Input m_input;
 
     bool m_running{true};
 };

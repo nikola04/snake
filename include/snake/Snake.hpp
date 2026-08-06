@@ -12,6 +12,8 @@ public:
     Snake(const Position start, uint32_t size);
 
     void move(bool grow = false);
+
+    Direction direction();
     void set_direction(const Direction direction);
 
     const std::deque<Position>& body() const;
@@ -22,7 +24,7 @@ public:
 
 private:
     std::deque<Position> m_body;
-    Direction m_direction;
+    Direction m_direction{Direction::RIGHT};
 };
 
 } // namespace snake

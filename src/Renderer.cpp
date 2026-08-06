@@ -13,25 +13,23 @@ void Renderer::render(const Snake& snake, const Position food) {
     clear_buffer();
 
     render_board();
-
     for (const auto& body_part : snake.body()) {
         render_symbol(body_part, SNAKE_SYMBOL);
     }
-
     render_symbol(food, FOOD_SYMBOL);
 
     m_terminal.write(m_screen_buffer);
 }
 
 void Renderer::clear_buffer() {
-    size_t size = m_screen_width * m_screen_height;
+    size_t size{m_screen_width * m_screen_height};
     m_screen_buffer.assign(size, ' ');
 }
 
 void Renderer::render_board() {
     // TOP + BOTTOM
     for (size_t i{0}; i < m_screen_width; ++i) {
-        size_t bottom = (m_screen_height - 1) * m_screen_width + i;
+        size_t bottom{(m_screen_height - 1) * m_screen_width + i};
 
         m_screen_buffer[i] = BOARD_SYMBOL;
         m_screen_buffer[bottom] = BOARD_SYMBOL;
@@ -39,8 +37,8 @@ void Renderer::render_board() {
 
     // LEFT + RIGHT
     for (size_t i{0}; i < m_screen_height; ++i) {
-        size_t left = m_screen_width * i;
-        size_t right = (i + 1) * m_screen_width - 2;
+        size_t left{m_screen_width * i};
+        size_t right{(i + 1) * m_screen_width - 2};
 
         m_screen_buffer[left] = BOARD_SYMBOL;
         m_screen_buffer[right] = BOARD_SYMBOL;

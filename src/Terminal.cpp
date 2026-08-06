@@ -17,16 +17,13 @@ Terminal::Terminal() {
 
     tcsetattr(STDIN_FILENO, TCSANOW, &raw);
 
-    hide_cursor();
-    clear_terminal();
-    move_to_start();
+    std::cout << "\033[?25l\033[2J\033[H";
+    std::cout.flush();
 }
 Terminal::~Terminal() {
     tcsetattr(STDIN_FILENO, TCSANOW, &m_original);
 
-    show_cursor();
-    clear_terminal();
-    move_to_start();
+    std::cout << "\033[?25h\033[2J\033[H";
     std::cout.flush();
 }
 
