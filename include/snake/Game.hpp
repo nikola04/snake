@@ -1,11 +1,28 @@
 #pragma once
 
-#include <cstdint>
+#include "Board.hpp"
+#include "Renderer.hpp"
+#include "Snake.hpp"
+#include "snake/Terminal.hpp"
+
 namespace snake {
 
-struct Position {
-    uint32_t x;
-    uint32_t y;
+class Game {
+public:
+    Game();
+
+    void update();
+
+    void run();
+    void stop();
+
+private:
+    Snake m_snake;
+    Board m_board;
+    Terminal m_terminal;
+    Renderer m_renderer;
+
+    bool m_running{true};
 };
 
 } // namespace snake
