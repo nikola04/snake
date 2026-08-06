@@ -9,7 +9,7 @@ namespace snake {
 
 class Game {
 public:
-    Game();
+    Game(Terminal& terminal);
 
     void update();
 

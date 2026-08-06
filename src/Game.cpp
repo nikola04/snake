@@ -1,15 +1,17 @@
 #include "snake/Game.hpp"
 #include "snake/Position.hpp"
+#include "snake/Terminal.hpp"
 
 namespace snake {
 
-Game::Game() : m_board({45, 15}), m_snake({Position{10, 10}, 3}), m_renderer(m_terminal, m_board) {
+Game::Game(Terminal& terminal)
+    : m_terminal(terminal), m_board({45, 15}), m_snake({Position{10, 10}, 3}), m_renderer(m_terminal, m_board) {
 }
 
 void Game::run() {
-    // while (m_running) {
-    update();
-    // }
+    while (m_running) {
+        update();
+    }
 }
 
 void Game::stop() {
