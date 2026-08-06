@@ -1,7 +1,8 @@
 #pragma once
 
 #include "termios.h"
-#include <vector>
+#include <string_view>
+
 namespace snake {
 
 class Terminal {
@@ -9,7 +10,7 @@ public:
     Terminal();
     ~Terminal();
 
-    void write(const std::vector<char>& buffer);
+    void write(const std::string_view& buffer);
     char read_input();
 
 private:

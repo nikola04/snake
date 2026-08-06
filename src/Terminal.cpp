@@ -27,9 +27,9 @@ Terminal::~Terminal() {
     std::cout.flush();
 }
 
-void Terminal::write(const std::vector<char>& buffer) {
+void Terminal::write(const std::string_view& buffer) {
     move_to_start();
-    std::cout.write(buffer.data(), buffer.size());
+    std::cout << buffer;
     std::cout.flush();
 }
 
