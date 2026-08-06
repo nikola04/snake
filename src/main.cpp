@@ -17,4 +17,7 @@ int main(int argc, char** argv) {
     snake::Game game{terminal};
 
     game.run();
+
+    while (terminal.read_input() != 'q')
+        ;
 }

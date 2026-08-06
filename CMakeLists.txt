@@ -11,7 +11,8 @@ add_executable(snake src/main.cpp
                     src/Renderer.cpp
                     src/Snake.cpp
                     src/Terminal.cpp
-                    src/Input.cpp)
+                    src/Input.cpp
+                    src/Food.cpp)
 
 target_include_directories(snake PRIVATE include)
 

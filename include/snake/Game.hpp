@@ -3,37 +3,43 @@
 #include "Board.hpp"
 #include "Renderer.hpp"
 #include "Snake.hpp"
+#include "snake/Food.hpp"
 #include "snake/Input.hpp"
 #include "snake/Position.hpp"
 #include "snake/Terminal.hpp"
-#include <random>
+#include <chrono>
+#include <vector>
 
 namespace snake {
 
 class Game {
+
+    static constexpr auto tick{std::chrono::milliseconds(150)};
+
 public:
     Game(Terminal& terminal);
 
-    void update();
+    bool update();
 
     void run();
     void stop();
 
-    void spawn_food();
+    std::vector<Position> empty_positions() const;
+    void process_input();
 
 private:
     Snake m_snake;
     Board m_board;
-    Terminal m_terminal;
+    Terminal& m_terminal;
     Renderer m_renderer;
     Input m_input;
-
-    std::random_device m_rd{};
-    std::mt19937 m_rnd_gen{m_rd()};
-
-    Position m_food_position;
+    Food m_food;
 
     bool m_running{true};
+    bool m_paused{false};
+
+    void pause();
+    void game_over();
 };
 
 } // namespace snake

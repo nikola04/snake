@@ -1,4 +1,5 @@
 #include "snake/Renderer.hpp"
+#include "snake/Position.hpp"
 
 namespace snake {
 
@@ -9,15 +10,38 @@ Renderer::Renderer(Terminal& terminal, const Board& board) : m_terminal(terminal
     m_screen_buffer.reserve(m_screen_width * m_screen_height);
 }
 
-void Renderer::render(const Snake& snake, const Position food) {
+void Renderer::clear() {
     clear_buffer();
-
     render_board();
-    for (const auto& body_part : snake.body()) {
-        render_symbol(body_part, SNAKE_SYMBOL);
-    }
-    render_symbol(food, FOOD_SYMBOL);
+}
 
+void Renderer::draw_game_over() {
+    draw_text_centered(" GAME OVER ");
+}
+
+void Renderer::draw_pause() {
+    draw_text_centered(" PAUSED ");
+}
+
+void Renderer::draw_text_centered(std::string_view text) {
+    size_t y = m_screen_height / 2;
+    size_t x = (m_screen_width - text.size()) / 2;
+
+    for (size_t i{0}; i < text.size(); ++i) {
+        m_screen_buffer[y * m_screen_width + x + i] = text[i];
+    }
+}
+
+void Renderer::draw(const Snake& snake, const Position food) {
+    for (size_t i{0}; i < snake.body().size() - 1; ++i) {
+        render_symbol(snake.body()[i], SNAKE_BODY_SYMBOL);
+    }
+    render_symbol(snake.head(), SNAKE_HEAD_SYMBOL);
+
+    render_symbol(food, FOOD_SYMBOL);
+}
+
+void Renderer::render() {
     m_terminal.write(m_screen_buffer);
 }
 

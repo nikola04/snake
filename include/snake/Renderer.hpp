@@ -13,12 +13,19 @@ class Renderer {
 public:
     Renderer(Terminal& terminal, const Board& board);
 
-    void render(const Snake& snake, const Position food);
+    void clear();
+
+    void draw(const Snake& snake, const Position food);
+    void draw_game_over();
+    void draw_pause();
+
+    void render();
 
 private:
     static constexpr char BOARD_SYMBOL{'#'};
-    static constexpr char SNAKE_SYMBOL{'+'};
-    static constexpr char FOOD_SYMBOL{'O'};
+    static constexpr char SNAKE_HEAD_SYMBOL{'@'};
+    static constexpr char SNAKE_BODY_SYMBOL{'o'};
+    static constexpr char FOOD_SYMBOL{'*'};
 
     Terminal& m_terminal;
     std::vector<char> m_screen_buffer;
@@ -28,6 +35,7 @@ private:
     void clear_buffer();
     void render_board();
     void render_symbol(const Position position, const char symbol);
+    void draw_text_centered(std::string_view text);
 };
 
 } // namespace snake
