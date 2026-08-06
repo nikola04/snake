@@ -1,7 +1,6 @@
 #include "snake/Renderer.hpp"
 #include "snake/Colors.hpp"
 #include "snake/Position.hpp"
-#include <string>
 
 namespace snake {
 

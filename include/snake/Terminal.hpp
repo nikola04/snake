@@ -10,6 +10,8 @@ public:
     Terminal();
     ~Terminal();
 
+    void set_blocking(bool blocking);
+
     void write(const std::string_view& buffer);
     char read_input();
 

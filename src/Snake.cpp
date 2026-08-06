@@ -1,7 +1,6 @@
 #include "snake/Snake.hpp"
 #include "snake/Direction.hpp"
 #include "snake/Position.hpp"
-#include <cstdint>
 
 namespace snake {
 Snake::Snake(const Position start, uint32_t size) {

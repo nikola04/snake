@@ -9,7 +9,7 @@ namespace snake {
 
 class Snake {
 public:
-    Snake(const Position start, uint32_t size);
+    Snake(const Position start = Position{10, 10}, uint32_t size = 3);
 
     void move(bool grow = false);
 

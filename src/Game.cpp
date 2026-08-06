@@ -2,13 +2,30 @@
 #include "snake/Direction.hpp"
 #include "snake/Position.hpp"
 #include "snake/Terminal.hpp"
+#include <chrono>
+#include <utility>
 
 namespace snake {
 
-Game::Game(Terminal& terminal)
-    : m_terminal(terminal), m_input(2), m_board({40, 14}), m_snake({Position{10, 10}, 3}),
-      m_renderer(m_terminal, m_board) {
+Game::Game(Terminal& terminal, Difficulty difficulty)
+    : m_terminal(terminal), m_input(2), m_board({40, 14}), m_snake(), m_renderer(m_terminal, m_board),
+      m_difficulty(difficulty) {
     m_food.spawn(empty_positions());
+
+    switch (m_difficulty) {
+    case Difficulty::EASY:
+        m_tick = std::chrono::milliseconds(200);
+        break;
+    case Difficulty::MEDIUM:
+        m_tick = std::chrono::milliseconds(160);
+        break;
+    case Difficulty::HARD:
+        m_tick = std::chrono::milliseconds(120);
+        break;
+    case Difficulty::PRO:
+        m_tick = std::chrono::milliseconds(80);
+        break;
+    }
 }
 
 using Clock = std::chrono::steady_clock;
@@ -16,12 +33,13 @@ using Clock = std::chrono::steady_clock;
 void Game::run() {
     static auto last_update{Clock::now()};
 
+    m_running = true;
     while (m_running) {
         if (char c{m_terminal.read_input()}; c != '\0') {
             m_input.push(c);
         }
 
-        if (auto now{Clock::now()}; now - last_update >= tick) {
+        if (auto now{Clock::now()}; now - last_update >= m_tick) {
             last_update = now;
 
             process_input();
@@ -30,7 +48,7 @@ void Game::run() {
                 continue;
 
             if (bool stopped{update()}; stopped)
-                break;
+                continue;
 
             m_renderer.clear();
             m_renderer.draw(m_snake, m_food.position());
@@ -41,6 +59,11 @@ void Game::run() {
 
 void Game::stop() {
     m_running = false;
+}
+
+void Game::reset() {
+    m_snake = {};
+    m_paused = false;
 }
 
 void Game::game_over() {
@@ -72,7 +95,7 @@ bool Game::update() {
 
     if (has_eaten) {
         m_food.spawn(empty_positions());
-        m_score++;
+        m_score += std::to_underlying(m_difficulty);
     }
 
     return false;

@@ -13,17 +13,17 @@
 
 namespace snake {
 
+enum class Difficulty { EASY = 1, MEDIUM = 2, HARD = 3, PRO = 4 };
+
 class Game {
-
-    static constexpr auto tick{std::chrono::milliseconds(150)};
-
 public:
-    Game(Terminal& terminal);
+    Game(Terminal& terminal, Difficulty difficulty = Difficulty::MEDIUM);
 
     bool update();
 
     void run();
     void stop();
+    void reset();
 
     std::vector<Position> empty_positions() const;
     void process_input();
@@ -38,6 +38,9 @@ private:
 
     bool m_running{true};
     bool m_paused{false};
+
+    Difficulty m_difficulty;
+    std::chrono::milliseconds m_tick;
 
     uint32_t m_score{0};
 

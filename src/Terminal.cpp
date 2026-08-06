@@ -27,6 +27,20 @@ Terminal::~Terminal() {
     std::cout.flush();
 }
 
+void Terminal::set_blocking(bool blocking) {
+    termios current;
+    tcgetattr(STDIN_FILENO, &current);
+
+    if (blocking)
+        current.c_cc[VMIN] = 1;
+    else
+        current.c_cc[VMIN] = 0;
+
+    current.c_cc[VTIME] = 0;
+
+    tcsetattr(STDIN_FILENO, TCSANOW, &current);
+}
+
 void Terminal::write(const std::string_view& buffer) {
     move_to_start();
     std::cout << buffer;
