@@ -46,6 +46,7 @@ void Game::stop() {
 void Game::game_over() {
     stop();
     m_renderer.draw_game_over();
+    m_renderer.draw_score(m_score);
     m_renderer.render();
 }
 void Game::pause() {
@@ -69,8 +70,10 @@ bool Game::update() {
     bool has_eaten{m_food.spawned() && next == m_food.position()};
     m_snake.move(has_eaten);
 
-    if (has_eaten)
+    if (has_eaten) {
         m_food.spawn(empty_positions());
+        m_score++;
+    }
 
     return false;
 }

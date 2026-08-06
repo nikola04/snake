@@ -8,6 +8,7 @@
 #include "snake/Position.hpp"
 #include "snake/Terminal.hpp"
 #include <chrono>
+#include <cstdint>
 #include <vector>
 
 namespace snake {
@@ -37,6 +38,8 @@ private:
 
     bool m_running{true};
     bool m_paused{false};
+
+    uint32_t m_score{0};
 
     void pause();
     void game_over();

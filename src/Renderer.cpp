@@ -1,5 +1,6 @@
 #include "snake/Renderer.hpp"
 #include "snake/Position.hpp"
+#include <string>
 
 namespace snake {
 
@@ -23,8 +24,12 @@ void Renderer::draw_pause() {
     draw_text_centered(" PAUSED ");
 }
 
-void Renderer::draw_text_centered(std::string_view text) {
-    size_t y = m_screen_height / 2;
+void Renderer::draw_score(uint32_t score) {
+    draw_text_centered(std::to_string(score), 1);
+}
+
+void Renderer::draw_text_centered(std::string_view text, int offset) {
+    size_t y = m_screen_height / 2 - 1 + offset;
     size_t x = (m_screen_width - text.size()) / 2;
 
     for (size_t i{0}; i < text.size(); ++i) {

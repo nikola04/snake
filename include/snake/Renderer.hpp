@@ -5,6 +5,7 @@
 #include "Snake.hpp"
 #include "snake/Terminal.hpp"
 #include <cstddef>
+#include <cstdint>
 #include <vector>
 
 namespace snake {
@@ -18,6 +19,7 @@ public:
     void draw(const Snake& snake, const Position food);
     void draw_game_over();
     void draw_pause();
+    void draw_score(uint32_t score);
 
     void render();
 
@@ -35,7 +37,7 @@ private:
     void clear_buffer();
     void render_board();
     void render_symbol(const Position position, const char symbol);
-    void draw_text_centered(std::string_view text);
+    void draw_text_centered(std::string_view text, int offset = 0);
 };
 
 } // namespace snake
