@@ -64,6 +64,7 @@ void Game::stop() {
 void Game::reset() {
     m_snake = {};
     m_paused = false;
+    m_score = 0;
 }
 
 void Game::game_over() {
